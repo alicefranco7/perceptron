@@ -1,0 +1,36 @@
+{
+  "start": {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "MHz": "2596.098",
+    "thermal_mC": {},
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+    "options": "-std=c11 -O2 -Wall -Wextra -Werror -fPIC -shared -lm",
+    "load_1_5_15": [
+      0.5888671875,
+      0.1796875,
+      0.0537109375
+    ],
+    "logical_cpus": 9
+  },
+  "seed": 42,
+  "unit": "ns",
+  "timer": "CLOCK_MONOTONIC",
+  "K": 4096,
+  "end": {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "MHz": "2596.098",
+    "thermal_mC": {},
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+    "options": "-std=c11 -O2 -Wall -Wextra -Werror -fPIC -shared -lm",
+    "load_1_5_15": [
+      0.837890625,
+      0.31982421875,
+      0.11083984375
+    ],
+    "logical_cpus": 9
+  }
+}

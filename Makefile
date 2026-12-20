@@ -11,6 +11,7 @@ data:
 	$(PYTHON) -m src.data
 motifs:
 	$(PYTHON) -m src.motifs
+	$(PYTHON) -m src.toy > experiments/toy.json
 train: build/mlp.so data
 	$(PYTHON) -m src.mnist train
 research: build/mlp.so data
@@ -28,4 +29,5 @@ all:
 	$(MAKE) research
 	$(MAKE) bench
 	$(MAKE) figures
+	$(PYTHON) -m src.verify --record
 	$(MAKE) verify

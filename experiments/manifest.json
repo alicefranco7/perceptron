@@ -1,0 +1,163 @@
+{
+  "commit": "b52600806e90d52f55ebb8caee682a9765d6b9fb",
+  "protocol": {
+    "training_seeds": [
+      42,
+      43,
+      44
+    ],
+    "noise_seed_patterns": 2026,
+    "noise_seed_mnist": 2026,
+    "bits": [
+      32,
+      8,
+      4,
+      2
+    ],
+    "scale_modes": [
+      "global",
+      "layer"
+    ],
+    "mnist_noise_percent": 10,
+    "mnist_flip_count": 78,
+    "train_indices": [
+      0,
+      4999
+    ],
+    "validation_indices": [
+      5000,
+      5999
+    ],
+    "test_indices": [
+      0,
+      9999
+    ],
+    "degradation_threshold_percentage_points": 1.0,
+    "noise_takeoff_error_percent": 10,
+    "eta_baseline": 0.01,
+    "eta_candidates": [
+      0.1,
+      0.3
+    ],
+    "epochs": 5,
+    "loss": "0.5 * sum squared output errors; mean over examples",
+    "quantization": "weights only, dequantized float32 inference; biases unchanged",
+    "rounding": "nearest, ties away from zero",
+    "benchmark": {
+      "warmup": 100,
+      "min_batch_ns": 100000000,
+      "max_calls": 16777216,
+      "campaigns": 3,
+      "pairs": 10
+    }
+  },
+  "patterns": {
+    "seed": 42,
+    "eta": 0.01,
+    "bias": -0.5,
+    "max_epochs": 1000,
+    "loss_target": 0.0001
+  },
+  "mnist_eta": 0.3,
+  "machine": {
+    "start": {
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "MHz": "2596.098",
+      "thermal_mC": {},
+      "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.12.16",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "options": "-std=c11 -O2 -Wall -Wextra -Werror -fPIC -shared -lm",
+      "load_1_5_15": [
+        0.5888671875,
+        0.1796875,
+        0.0537109375
+      ],
+      "logical_cpus": 9
+    },
+    "seed": 42,
+    "unit": "ns",
+    "timer": "CLOCK_MONOTONIC",
+    "K": 4096,
+    "end": {
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "MHz": "2596.098",
+      "thermal_mC": {},
+      "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.12.16",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "options": "-std=c11 -O2 -Wall -Wextra -Werror -fPIC -shared -lm",
+      "load_1_5_15": [
+        0.837890625,
+        0.31982421875,
+        0.11083984375
+      ],
+      "logical_cpus": 9
+    }
+  },
+  "mnist_sha256": {
+    "t10k-images-idx3-ubyte": "0fa7898d509279e482958e8ce81c8e77db3f2f8254e26661ceb7762c4d494ce7",
+    "t10k-labels-idx1-ubyte": "ff7bcfd416de33731a308c3f266cc351222c34898ecbeaf847f06e48f7ec33f2",
+    "train-images-idx3-ubyte": "ba891046e6505d7aadcbbe25680a0738ad16aec93bde7f9b65e87a2fc25776db",
+    "train-labels-idx1-ubyte": "65a50cbbf4e906d70832878ad85ccda5333a97f0f4c3dd2ef09a8a9eef7101c5"
+  },
+  "noise_mnist_sha256": "2886c78307947259300154f406c9e73b11c5a77bc11d08b3225d140bd224e679",
+  "noise_patterns_sha256": "d97adfd269d80f913cc13d04e6e1d0128ff69c2d171dd9da8383dd4d90a7c313",
+  "binary_sha256": {
+    "build/mlp.so": "32eee7dd9cb85a5b2f906c1f2f23fc50c8e0912cd9d38d60dd8a7a63befbe823"
+  },
+  "sha256": {
+    "artifacts/motifs.json": "fc559f90fb8c7712d8535df5083d7a218e628bd91f1635d0fccba962a6bb29ba",
+    "artifacts/pilot.bin": "b2745b3b1548ef8c722cc129911dc1bba00ca3481e57ea639a63c6f48e24106c",
+    "artifacts/seed42.bin": "a4b7c859699a53985f61a2d931279793f35b286403e16dcccef859ceaa9beabe",
+    "artifacts/seed43.bin": "60ae694ece026fde90c5a9ad2ac42dc74f7477f4cf6a5e4fedd27e9b4e84c937",
+    "artifacts/seed44.bin": "a883e5ec2bd3852d5ff875da6a443de24951ca8165419e4c023570de779af25a",
+    "configs/MNIST-SHA256.json": "2143dfdbaf4d4136c41416096526b5a985d8f108368dd58b8c2a88b1883f1f85",
+    "configs/protocol.json": "35116b73a529213095a66bb28ca5f9d02f93dde908e7c7ea8fcc188b9abcbf79",
+    "configs/toy_case.json": "845dda464181eef3b2a373a3d2460d22226e26b8326008e63fa886a80ca60e73",
+    "data/cinq.txt": "f0dd182fbf685e4e2420eddf518f25183e9212cb41a4677d184a99c3b26fe412",
+    "data/deux.txt": "80d695f0bdc60aabb398303a5b07045844c2e4a0fab4853fc7ea4dc1c81f5ad9",
+    "data/huit.txt": "034cb7e4576615009f9268420abc9425b7548b74c8bcf78366bc063549fd14d9",
+    "data/neuf.txt": "502cb089e4b65412a57e15519ee2a02dd709080104fbd3599b8ea83f97d77cbe",
+    "data/quatre.txt": "2ec16be6eeb8c4a569fccb245c2ac6e90b4c0d84c1d3581ed553a16f9da512d8",
+    "data/sept.txt": "3156deb1d937725e90a9af949490a8030b3236bdafad0d2dd8346ea7ef24782c",
+    "data/six.txt": "a20eb3f33d6d993f25bd2411b143bb29b987b6ea0441842204f520ab72a3d9b0",
+    "data/trois.txt": "9308099e077e9494aba54077ef59646a8577759f55a756397f912366faa07a7e",
+    "data/un.txt": "dce4b7915839cf0b4dc288519a2100a7bd85ab7563daf82f430a8b3465ba9c35",
+    "data/zero.txt": "ada7453d5171c9a050f25327881a5f17d4882704225664375ed69725dbe1ac62",
+    "experiments/bench.csv": "4459a504655f76e1169728136f194d2f8247464e97670c10c701a558b34018e6",
+    "experiments/clean.csv": "905f7c5ed84ad8eaf811efa927fe2ca80a92fa4e4eb53110d52b4775931d3019",
+    "experiments/comparison.csv": "359e21e5510a80ed314b76942778d2b41c891a6119483a10383963aab70d479e",
+    "experiments/confusion.csv": "beeebbd3dd890a2c829c0bf83d6bce9c86fda7d8486b1eb7fc308945026504c5",
+    "experiments/drops.csv": "ad576962798b2d2b883db6e2fbbf5200abb3e029196f7f47b68d131a50f95f3d",
+    "experiments/examples.csv": "bbcc597e41e6b087a605ab2659739d4e96be6b165b83f247568f24c051636e5a",
+    "experiments/machine.json": "10cfe7377ba79509bfeaa80cb1ec25a1ce694c376e95b5ee82d688d4a8e1404b",
+    "experiments/mnist.csv": "38aab9742413925f1073aea79432ac603abedc9d2abcbefaaa4152125a789ae7",
+    "experiments/noise.csv": "26d51985b178510c8ad9d6b884bd865d4477dd9dff1228384e84f7c7160bbdf1",
+    "experiments/noise.sha256": "503454795e41ae31e9cb6158fd0383112bb3a6d3f788b6ffb5f0d82153de5902",
+    "experiments/perceptron.csv": "f43d5a5dbd0a69dc85cb7708d7ceb30fa3b80581a23649a362ad02af0239c847",
+    "experiments/quantization.csv": "4b74dddf7d2411aa14e8e5ed06fd5ef915b74d8cfce0b98bd75f3cd9e966de48",
+    "experiments/recognition.csv": "6d48cd930f1e70c06fb438b135b1f1772d94208de941c5036c3146a6a0b3a4e1",
+    "experiments/scales.csv": "8a495b5e5181806a8207e7c8a6de515486658a7ec3a24fbd9ced8523df8ee02a",
+    "experiments/selected.csv": "e3836a17f6f5eb49ff82e186a81be5a11b163c4bc2d892fcc41e4c14fa408cbf",
+    "experiments/ten.csv": "497e9d668e2ea11de3a0df1d71fe75e31ccf95cb044775718f8111e9ea55c1da",
+    "experiments/timing.csv": "fc4584a99a5ce0dbde725979db4b3331a1d277743eef0fc36731fab658821def",
+    "experiments/toy.json": "6739a73ddea66b3da467f8d0a969802823aecd4d98d89ee326a1fd8b4c509935",
+    "experiments/wh.csv": "a26794ac78209e77333c23855c10c04bb96606695cca2b488fc200bc13ae8cf4",
+    "figures/examples.png": "185ad0bfbbeafceef45295fb9514443068066bb7cc517582f2524da8add7940c",
+    "figures/mnist.png": "f0ebb76f9be286e58ea4977de8604a02e8d1e591f4eb3fafbe523408d50fabbf",
+    "figures/perceptron.png": "7f10a5cae7a399d2b5a7ef1f14268d6686bb4cf7619a2b9f5a9e497f7a8f23b5",
+    "figures/quantization.png": "8a1c387873234d5ff9c33698359ef47e009f1598727e9e41f72f1af8d1bbf743",
+    "figures/ten.png": "f3e86bb838da79b0c7ae003ec891bc0db337f18755915fa6ce5fe0720ddb8b3f",
+    "figures/wh.png": "cb0ad5c591516db4a36c3f5c814ab1d8b2fef46bfb3a3a046652d5f3816a02a0",
+    "src/data.py": "40ea6e64269855a9097c01065a799ca3672fe450f12c29d7d9fe08d1250795bd",
+    "src/mlp.c": "092d5494500414f1a7cd5b9bb3a1585bc4591af9fb02fd9a3b1b0e84e1342dc6",
+    "src/mnist.py": "fd1ca858385d9815d7aeb3e5430211442303b9e17a07eb3b5f997caa82be3ab0",
+    "src/motifs.py": "17181e4c8c88617d4948b6a6954a54788ccc6babc25eb97384bb62e5937ecd17",
+    "src/network.py": "a04da306a04f151c23c03d58e8bd5dda62af3f05c56949771b0d030fe2884f4d",
+    "src/toy.py": "2f78fa5e89ccbcb2a7d89f6c0dd7a05f448d3f872fb4653e5def45bae2292fda",
+    "tests/reference/seed42.bin": "3357402fd9e258370576018589053aa76249bebcb48c181c4c72a0fad1ae08b2",
+    "tests/reference/seed43.bin": "233777b6985aefecca203938eae09f1ab42b47c46296cd7e3bab36a148761b46",
+    "tests/reference/seed44.bin": "444336f5ee45115444b31fc26a7814bb50477a5d0e3a61035610ccf04bdc914c"
+  }
+}
