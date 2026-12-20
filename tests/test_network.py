@@ -86,3 +86,12 @@ class NetworkTests(unittest.TestCase):
         loss, acc, pred = net.measure(w,x,(net.U*1)(0))
         self.assertEqual((loss, acc, pred[0]), (1.25, 100, 0))
         self.assertEqual(bytes(w), before)
+
+    def test_epoch_calls_our_step(self):
+        # Exercer aussi l'appel interne depuis la bibliothèque partagée.
+        w = net.initialize(random.Random(42))
+        ref = (net.F*net.SIZE).from_buffer_copy(w)
+        x = net.inputs(bytes([100])*784)
+        net.epoch(w, x, (net.U*1)(3), (net.I*1)(0), 1, .3)
+        net.step(ref, x, 3, .3, net.D, net.H, net.O)
+        self.assertEqual(bytes(w), bytes(ref))

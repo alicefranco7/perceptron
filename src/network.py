@@ -24,7 +24,7 @@ def bind(name, result, *args):
 
 
 forward = bind('forward', None, FP, FP, FP, FP, I, I, I)
-step = bind('step', None, FP, FP, I, F, I, I, I)
+step = bind('mlp_step', None, FP, FP, I, F, I, I, I)
 epoch = bind('epoch', None, FP, FP, UP, IP, I, F)
 normalize = bind('normalize', None, UP, FP, I)
 evaluate = bind('evaluate', ct.c_double, FP, FP, UP, I, UP)

@@ -28,7 +28,7 @@ void forward(const float *w, const float *x, float *z, float *s, int d, int h, i
 }
 
 /* Une correction en ligne. L'indicatrice (i==label) est la cible one-hot. */
-void step(float *w, const float *x, int label, float eta, int d, int h, int o) {
+void mlp_step(float *w, const float *x, int label, float eta, int d, int h, int o) {
     float z[H], s[O], out[O], hidden[H];
     float *b1 = w+h*d, *w2 = b1+h, *b2 = w2+o*h;
     forward(w, x, z, s, d, h, o);
@@ -57,7 +57,7 @@ void normalize(const uint8_t *raw, float *x, int n) {
 void epoch(float *w, const float *x, const uint8_t *y, const int *order, int n, float eta) {
     for (int k=0; k<n; ++k) {
         int r = order[k];
-        step(w, x+r*D, y[r], eta, D, H, O);
+        mlp_step(w, x+r*D, y[r], eta, D, H, O);
     }
 }
 
