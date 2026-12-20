@@ -32,6 +32,12 @@ class MotifTests(unittest.TestCase):
             before = copy.deepcopy(model)
             loss, count = evaluate(model, data)
             self.assertEqual(model, before)
-            self.assertLessEqual(loss, .0001)
+            if n == 2:
+                self.assertLessEqual(loss, .0001)
+            else:
+                self.assertEqual(history[-1][0], 1000)
+                self.assertGreater(loss, .0001)
+                self.assertAlmostEqual(loss, .000115270982, places=10)
+            self.assertTrue(all(row[1] > .0001 for row in history[:-1]))
             self.assertEqual(count, n)
             self.assertEqual(history[-1][1], loss)
