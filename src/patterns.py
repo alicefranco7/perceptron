@@ -3,8 +3,8 @@
 from pathlib import Path
 
 
-def read_pattern(path: str | Path) -> tuple[list[int], int]:
-    """Renvoie les 48 pixels, lus par ligne, et la cible separee (0 ou 1).
+def read_pattern(path: str | Path, *, classes: int = 2) -> tuple[list[int], int]:
+    """Renvoie les 48 pixels, lus par ligne, et la cible separee (2 ou 10 classes).
 
     Le fichier contient huit lignes de six caracteres ('.' ou '*'), puis
     une neuvieme ligne avec la cible. Un format incorrect leve ValueError.
@@ -26,8 +26,8 @@ def read_pattern(path: str | Path) -> tuple[list[int], int]:
                 )
             pixels.append(1 if character == "*" else 0)
 
-    if lines[8] not in ("0", "1"):
-        raise ValueError("La cible doit etre 0 ou 1.")
+    if classes not in (2, 10) or lines[8] not in tuple(map(str, range(classes))):
+        raise ValueError("Cible hors des classes attendues.")
     target = int(lines[8])
     return pixels, target
 
