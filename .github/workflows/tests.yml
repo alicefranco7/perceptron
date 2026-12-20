@@ -1,7 +1,7 @@
-name: Tests Python
-
+name: Tests Python et C
 on: [push, pull_request]
-
+permissions:
+  contents: read
 jobs:
   tests:
     runs-on: ubuntu-latest
@@ -10,5 +10,4 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verifier la lecture des motifs et le neurone
-        run: python -m unittest discover -s tests -v
+      - run: make test
