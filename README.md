@@ -1,58 +1,97 @@
-# Perceptron
+# Du perceptron à MNIST
 
-TD de reconnaissance de chiffres, du neurone simple au reseau multicouche.
+TD INEM de CY Tech. Les quatre étapes, la quantification et le banc CPU
+ont été exécutés. **92,34 à 92,48 % sur les 10 000 images propres** avec
+les trois modèles FP32 entraînés. Les réponses individuelles et la relecture
+des tests restent à faire par l’équipe.
 
-## Avancement
+[Rapport et figures](RAPPORT.md) · [Calculs](fiches/calculs.md) ·
+[Hypothèse préalable](experiments/hypothesis.md) · [Usage de l’IA](experiments/ai-usage.md) ·
+[Mesures CPU](deployment/README.md) · [Sujet](perceptron.pdf)
 
-Etape 1 :
+![Exemples réels et décisions en FP32](figures/examples.png)
 
-- termine : preparation et lecture des deux motifs binaires (`src/patterns.py`) ;
-- termine : score, decision et correction par la regle du perceptron
-  (`src/perceptron.py`), verifies sur le calcul papier du sujet ;
-- termine : apprentissage par epoques, arret a zero erreur ou apres 1000
-  epoques (`src/training.py`) ;
-- a faire : copies bruitees, CSV et figure.
+## Vérifier hors ligne
 
-Les previsions et observations du groupe sont dans
-`fiches/predis_avant_de_lancer.md`.
-
-## Prerequis
-
-Python 3.10 ou plus recent. Cette sous-etape utilise uniquement la bibliotheque
-standard de Python, sans dependance a installer.
-
-## Format des donnees
-
-`data/zero.txt` et `data/un.txt` reprennent les motifs du sujet : huit lignes de
-six caracteres, puis la cible sur la neuvieme ligne. Un point devient 0 et une
-etoile devient 1. Les pixels sont lus de gauche a droite puis de haut en bas.
-
-`read_pattern(path)`, dans `src/patterns.py`, renvoie une liste de 48 entiers et
-la cible separee. La cible n'est jamais ajoutee aux entrees du neurone.
-Un format incorrect provoque une exception `ValueError`.
-
-## Executer
-
-Depuis la racine du depot :
+Linux ou WSL sur processeur little-endian, Python ≥ 3.10, GCC et Make.
+Sur Ubuntu, les paquets utiles sont git, build-essential, python3 et
+python3-matplotlib. Depuis la racine du dépôt, lancer les commandes suivantes.
 
 ```bash
-python3 -m src.patterns
-python3 -m src.perceptron
-python3 -m src.training
-python3 -m unittest discover -s tests -v
+make verify
+python3 -m src.toy
 ```
 
-La premiere commande affiche 48 pixels pour chaque motif, 16 pixels allumes
-pour le zero et 9 pour le un. Elle ne realise aucune prediction.
+La première compile le C, lance 35 tests dont les 90 sorties de contrôle,
+puis vérifie l’intégrité des résultats archivés. Le message « Limite de
+1000 époques atteinte » est le résultat attendu à dix classes. Aucune
+bibliothèque matricielle ou d’IA n’intervient dans les calculs.
 
-La deuxieme refait le calcul papier (x = [1, 0], w = [0.2, -0.1], b = -0.5,
-d = 1 : a = -0.3, y = 0, e = 1, puis w0 = 0.21 et b = -0.49), puis montre une
-seule correction sur chaque motif avec les poids initiaux de graine 42. Les
-reglages (graine, biais initial, pas) sont des constantes en haut du fichier.
+## Reproduire les mesures
 
-La troisieme entraine le neurone sur les deux motifs. Elle affiche une ligne
-par epoque : ordre de presentation, erreurs recomptees a poids figes, biais et
-score de chaque motif. La limite d'epoques (`MAX_EPOCHS`) est en haut de
-`src/training.py`.
-Les tests controlent aussi l'ordre des pixels et le rejet des fichiers invalides.
-Ils sont executes automatiquement sur GitHub a chaque push et pull request.
+Avec Matplotlib pour les figures et un accès à Internet au premier lancement,
+`make all` régénère les résultats et le manifeste dans le dossier courant.
+Pour préserver les données archivées, utiliser une copie de travail séparée.
+
+```bash
+git worktree add --detach ../perceptron-reproduction HEAD
+cd ../perceptron-reproduction
+make all
+```
+
+| Commande | Effet |
+|---|---|
+| `make motifs` | Étapes 1 à 3, mêmes copies que le kit, poids et CSV, petit calcul |
+| `make data` | Téléchargement CVDF si nécessaire, validation des en-têtes et SHA-256 |
+| `make train` | Pilote et trois entraînements, rechargement et comparaison bit à bit |
+| `make research` | Test final des poids gelés sur 21 combinaisons et deux conditions |
+| `make bench` | 3 campagnes × 10 paires × 6 variantes sur CPU |
+| `make figures` | Six figures à partir des CSV et des images locales |
+| `make verify` | Tests et contrôle des archives sans refaire la campagne |
+
+Les données décompressées se placent dans `data/mnist/` et restent hors Git.
+Le téléchargement vérifie les quatre SHA-256 avant toute utilisation.
+Les tirages sont fixés pour Python 3.12. Les temps et les arrondis peuvent
+varier selon l’hôte. Le rapport décrit l’exécution d’origine. Ne pas utiliser
+les scores de test pour régler de nouveaux paramètres.
+
+## Lire les preuves
+
+- [Configurations](configs/protocol.json) et [manifeste](experiments/manifest.json).
+  La graine initialise les poids puis le mélange des exemples. Le pas 0,3
+  est le dernier candidat du protocole fourni. Le manifeste désigne le
+  commit du code en place au moment des mesures. Les fichiers compilés
+  sont reconstruits localement. Leur empreinte dépend du compilateur.
+- [Comparaison binaire](experiments/comparison.csv), [dix scores](experiments/clean.csv),
+  [confusion](experiments/confusion.csv), [apprentissages](experiments/mnist.csv),
+  [choix par validation](experiments/selected.csv), [test](experiments/quantization.csv)
+  et [pertes en points](experiments/drops.csv). Une perte négative correspond à un gain.
+- `artifacts/` contient les modèles appris. `tests/reference/` contient uniquement
+  les contrôles du kit. Les fichiers INEMMLP1 contiennent un en-tête de 20 octets
+  et W1, b1, W2, b2 par lignes en float32 little-endian.
+- L’hypothèse a été enregistrée localement dans 7828295 avant les mesures.
+  Jalons Git locaux fournis avec le projet `day1-data`, `day1-core`,
+  `day1-trained`, `day1-quantization`, `day1-submission`.
+  Ce dernier repère la livraison technique, avant les bilans personnels.
+
+## Avant la remise
+
+Chaque personne peut démarrer sa propre fiche avec `bash bilan.sh mon-pseudo`
+sur une copie propre. Le script crée une branche et un modèle de bilan.
+Vérifier son identité avec `git var GIT_AUTHOR_IDENT`, rédiger une prévision,
+la commiter, puis faire et expliquer son propre essai. Chaque membre peut par exemple
+déplacer le seuil sur le 1, mesurer l’effet d’un pixel partagé, provoquer
+une égalité de scores ou comparer les deux biais du petit réseau.
+Faire relire un test par un autre membre. Compléter le nom du groupe et
+la déclaration d’IA avec vos vérifications réelles. La personne qui administre
+le dépôt doit vérifier l’invitation de `rolln7drktayau`. Contrôler la CI
+après publication et relire la branche avant de la fusionner.
+
+## Sources
+
+[Kit étudiant de Roland Cédric TAYO](https://rolln7drktayau.github.io/courses/embedded-ai/day1/student-materials.zip),
+[métadonnées et fichiers MNIST CVDF](https://github.com/cvdfoundation/mnist),
+[règle de chaîne CS231n](https://cs231n.github.io/optimization-2/),
+[fiche Pico](https://www.raspberrypi.com/products/raspberry-pi-pico/).
+Le générateur du kit a été reproduit et comparé octet par octet pour les motifs
+et les images de test. Les références du kit servent exclusivement aux contrôles.

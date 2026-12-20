@@ -1,6 +1,6 @@
 # Prédis avant de lancer
 
-Recopie de la fiche du sujet (`fiches.pdf`, pages 1 et 2). Pour chaque
+Fiche initiale du groupe. Les réponses et observations sont dans [calculs.md](calculs.md) et le [rapport](../RAPPORT.md). Pour chaque
 question : écrire la prévision **avant** de lancer, puis le résultat observé.
 Ne pas effacer une prévision fausse : la corriger en dessous.
 
@@ -22,7 +22,7 @@ w₀ et b après une correction η=0,01 ?
 
 - Prévision :
 - Résultat observé :
-- Pour vérifier : activité 4 (copies bruitées), pas encore écrite.
+- Pour vérifier : `experiments/noise.csv`.
 
 **3.** À 100 %, combien de pixels changent ? Est-ce encore une petite perturbation ?
 
