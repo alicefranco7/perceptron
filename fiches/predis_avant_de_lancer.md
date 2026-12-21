@@ -4,7 +4,7 @@ Fiche initiale du groupe. Les réponses et observations sont dans [calculs.md](c
 question : écrire la prévision **avant** de lancer, puis le résultat observé.
 Ne pas effacer une prévision fausse : la corriger en dessous.
 
-Groupe : __________ Membres : ____________________
+Groupe : Rata. Membres : Alice Franco, Axel Cottrant, Thiruluxan Jeyakumar, Runze Yuan.
 
 ## Étape 1 · un neurone
 
