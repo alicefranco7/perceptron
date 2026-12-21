@@ -17,6 +17,9 @@ de la configuration Git de mon poste à ce moment-là.
 - Dans notre premier dépôt `LeslieY0919/perceptron_aatr`, 4e0d562 (lecture des
   motifs) et 3f9f644 (Widrow–Hoff, perte, quantité η‖[x,1]‖², tests).
 - Sur la branche `bilan/runze` : cette fiche et `tests/test_pas_wh.py`.
+- Sur la branche `qualite/controles-et-reprise` : contrôles de cohérence des
+  CSV dans `src/verify.py`, `tests/test_verify.py` et CI sous trois versions
+  de Python.
 
 Pour les étapes 2 à 4, la quantification et le banc de ce dépôt, l’aide reçue
 est décrite dans [ai-usage.md](../experiments/ai-usage.md).
@@ -25,14 +28,16 @@ est décrite dans [ai-usage.md](../experiments/ai-usage.md).
 
 Un assistant d’IA m’a aidé pour le code de mes commits d’octobre (il est
 indiqué comme coauteur dans leurs messages). Pour cet essai, il m’a aidé à
-écrire le balayage des pas, le test et la mise en forme de cette fiche.
+écrire le balayage des pas, le test et la mise en forme de cette fiche. Il
+m’a aussi aidé à écrire les contrôles de `src/verify.py` et leurs tests.
 
 Vérifications faites :
 
 - le calcul à la main de la partie « Avant mon essai » donne −1,274, comme
   `test_paper_gap_after_one_correction` ;
-- `make verify` passe sur mon poste (macOS, Python 3.10) : 39 tests, puis
-  « Archives vérifiées ». Aucun fichier du manifeste n’est modifié ;
+- `make verify` passe sur mon poste (macOS, Python 3.10) : 39 tests au moment
+  de l’essai, 48 depuis l’ajout des contrôles d’archives, puis « Archives
+  vérifiées ». Aucun fichier du manifeste n’est modifié ;
 - les quatre nouveaux tests passent aussi avec Python 3.13 et 3.14, donc ces
   résultats ne dépendent pas de la version de Python entre 3.10 et 3.14.
 
@@ -82,7 +87,8 @@ Dans ce dépôt, `evaluate` utilise `**2`. Je l’ai essayé avec un pas absurde
 `OverflowError (34, 'Result too large')` et non avec le message « Perte
 divergente ». `OverflowError` est une sorte d’`ArithmeticError`, donc l’arrêt
 reste attrapé de la même façon. Je n’ai pas modifié `src/motifs.py`, qui fait
-partie du manifeste des mesures. Je le signale seulement.
+partie du manifeste des mesures. Je le signale seulement, et le test
+`test_absurd_step_still_stops` en garde la trace.
 
 ## Avant mon essai
 

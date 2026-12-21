@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -std=c11 -O2 -Wall -Wextra -Werror -fPIC
 PYTHON = python3
-.PHONY: test data motifs train research bench figures all verify
+.PHONY: test data motifs train research bench figures all verify clean
 test: build/mlp.so
 	$(PYTHON) -m unittest discover -s tests -v
 build/mlp.so: src/mlp.c Makefile
@@ -22,6 +22,9 @@ figures:
 	$(PYTHON) -m src.figures
 verify: test
 	$(PYTHON) -m src.verify
+clean:
+	rm -rf build
+	find . -name __pycache__ -type d -prune -exec rm -rf {} +
 all:
 	$(MAKE) test
 	$(MAKE) motifs

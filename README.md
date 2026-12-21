@@ -2,8 +2,11 @@
 
 TD INEM de CY Tech. Les quatre étapes, la quantification et le banc CPU
 ont été exécutés. **92,34 à 92,48 % sur les 10 000 images propres** avec
-les trois modèles FP32 entraînés. Les réponses individuelles et la relecture
-des tests restent à faire par l’équipe.
+les trois modèles FP32 entraînés.
+
+Groupe Rata : Alice Franco, Axel Cottrant, Thiruluxan Jeyakumar et Runze Yuan.
+Le bilan de Runze est déposé. Les bilans d’Alice, d’Axel et de Thiruluxan et
+la relecture croisée des tests restent à faire.
 
 [Rapport et figures](RAPPORT.md) · [Calculs](fiches/calculs.md) ·
 [Hypothèse préalable](experiments/hypothesis.md) · [Usage de l’IA](experiments/ai-usage.md) ·
@@ -23,8 +26,8 @@ make verify
 python3 -m src.toy
 ```
 
-La première compile le C, lance 39 tests dont les 90 sorties de contrôle,
-puis vérifie l’intégrité des résultats archivés. Le message « Limite de
+La première compile le C, lance 48 tests dont les 90 sorties de contrôle,
+puis vérifie l’intégrité et la cohérence des résultats archivés. Le message « Limite de
 1000 époques atteinte » est le résultat attendu à dix classes. Aucune
 bibliothèque matricielle ou d’IA n’intervient dans les calculs.
 
@@ -49,11 +52,13 @@ make all
 | `make bench` | 3 campagnes × 10 paires × 6 variantes sur CPU |
 | `make figures` | Six figures à partir des CSV et des images locales |
 | `make verify` | Tests et contrôle des archives sans refaire la campagne |
+| `make clean` | Supprime `build/` et les caches Python, jamais les mesures |
 
 Les données décompressées se placent dans `data/mnist/` et restent hors Git.
 Le téléchargement vérifie les quatre SHA-256 avant toute utilisation.
-Les tirages sont fixés pour Python 3.12. Les temps et les arrondis peuvent
-varier selon l’hôte. Le rapport décrit l’exécution d’origine. Ne pas utiliser
+Les mesures archivées ont été produites sous Python 3.12. La CI relance
+`make verify` sous Python 3.10, 3.12 et 3.13, et la commande passe aussi sous
+macOS arm64. Les temps et les arrondis peuvent varier selon l’hôte. Le rapport décrit l’exécution d’origine. Ne pas utiliser
 les scores de test pour régler de nouveaux paramètres.
 
 ## Lire les preuves
@@ -78,7 +83,9 @@ les scores de test pour régler de nouveaux paramètres.
 ## Avant la remise
 
 Chaque personne peut démarrer sa propre fiche avec `bash bilan.sh mon-pseudo`
-sur une copie propre. Le script crée une branche et un modèle de bilan.
+sur une copie propre et à jour (`git fetch`). Le script crée une branche à
+partir de `main` et un modèle de bilan. Le [bilan de Runze](fiches/bilan-runze.md)
+montre une fiche remplie.
 Vérifier son identité avec `git var GIT_AUTHOR_IDENT`, rédiger une prévision,
 la commiter, puis faire et expliquer son propre essai. Chaque membre peut par exemple
 déplacer le seuil sur le 1, mesurer l’effet d’un pixel partagé, provoquer
