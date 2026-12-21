@@ -81,6 +81,13 @@ class StepSizeTests(unittest.TestCase):
         # En ordre fixe, la limite est proche de 27/170 = 0.1588.
         self.assertGreater(fixed_order_loss(0.17, 60), 1e6)
 
+    def test_absurd_step_still_stops(self):
+        # Avec eta = 1e80 l'arret vient du carre dans evaluate (OverflowError),
+        # avant le message de fit_wh. Les deux sont des ArithmeticError.
+        self.assertTrue(issubclass(OverflowError, ArithmeticError))
+        with self.assertRaises(ArithmeticError):
+            fit_wh(digits()[:2], eta=1e80)
+
 
 if __name__ == "__main__":
     unittest.main()
