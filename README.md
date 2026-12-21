@@ -7,7 +7,8 @@ des tests restent à faire par l’équipe.
 
 [Rapport et figures](RAPPORT.md) · [Calculs](fiches/calculs.md) ·
 [Hypothèse préalable](experiments/hypothesis.md) · [Usage de l’IA](experiments/ai-usage.md) ·
-[Mesures CPU](deployment/README.md) · [Sujet](perceptron.pdf)
+[Mesures CPU](deployment/README.md) · [Sujet](perceptron.pdf) ·
+[Bilan de Runze](fiches/bilan-runze.md)
 
 ![Exemples réels et décisions en FP32](figures/examples.png)
 
@@ -22,7 +23,7 @@ make verify
 python3 -m src.toy
 ```
 
-La première compile le C, lance 35 tests dont les 90 sorties de contrôle,
+La première compile le C, lance 39 tests dont les 90 sorties de contrôle,
 puis vérifie l’intégrité des résultats archivés. Le message « Limite de
 1000 époques atteinte » est le résultat attendu à dix classes. Aucune
 bibliothèque matricielle ou d’IA n’intervient dans les calculs.
